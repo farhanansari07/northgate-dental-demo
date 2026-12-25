@@ -1,28 +1,30 @@
 # Northgate Dental Studio
 
-**Concept demo — fictional clinic, built to show booking-website design.**
-No real clinic, patients or reviews. Plain HTML, CSS and JavaScript, no build step.
+Portfolio website concept for a calm, contemporary dental practice. Built with plain HTML, CSS and JavaScript; there is no build step.
 
-## Run
-Open `index.html`, or run `python -m http.server 8000` and visit http://localhost:8000
+## Run locally
 
-## File map
+Open `index.html`, or run `python -m http.server 8000` and visit `http://localhost:8000`.
+
+## Files
+
 | File | Purpose |
-|---|---|
-| `index.html` | Page structure and static text |
-| `css/styles.css` | Design; colours at the top |
-| `js/config.js` | Clinic details, hours, currency (UK and Pune presets) |
-| `js/data.js` | Services, prices, dentists, FAQs, sample reviews |
-| `js/booking.js` | Dates, slots, validation, confirmation |
-| `js/app.js` | Rendering and JSON-LD |
+| --- | --- |
+| `index.html` | Page structure, metadata and content sections |
+| `css/styles.css` | Responsive visual system and layout |
+| `js/config.js` | Clinic contact details, currency and opening hours |
+| `js/data.js` | Services, guide fees and FAQs |
+| `js/booking.js` | Appointment availability, validation and request confirmation |
+| `js/app.js` | Content rendering, links and structured data |
 
-## Customise for a real clinic
-1. Edit `js/config.js` (for India, use the Pune preset).
-2. Replace services, prices, dentists and FAQs in `js/data.js`.
-3. Replace sample reviews only with genuine ones used with permission, and change that heading.
-4. In `index.html`, update the title, description, Open Graph tags, headline fallback text and trust bar. Remove the `noindex` tag, demo wording and footer label.
-5. Add `og:url` and `og:image` once hosted. Social crawlers read the static tags, not JavaScript.
+## Before using for a real practice
 
-## Limits
-- Bookings are **not** sent or saved. A real site needs a backend or booking service to check availability and prevent double bookings, plus a privacy notice.
-- Times use the visitor's device clock. Holidays are not handled.
+- Replace the fictional clinic details in `js/config.js` and review all service descriptions and fees in `js/data.js`.
+- Use real team photography and only publish genuine patient feedback with permission.
+- Connect the form to a booking provider or secure backend. The current form is a front-end demo and does not save, send or reserve appointments.
+- Add a privacy notice and confirm accessibility, clinical, advertising and local regulatory requirements.
+- Update the page metadata and footer concept label in `index.html` once the site represents a real practice. Add the canonical URL and social sharing image after deployment.
+
+## Demo limitations
+
+Contact details, availability and fees are fictional. Appointment times are generated in the visitor's device time zone, and the demo does not prevent double booking.
