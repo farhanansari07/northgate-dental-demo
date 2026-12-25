@@ -1,4 +1,4 @@
-/* Services, people and text. Prices are illustrative guides. */
+/* Services, guide prices and FAQs for the fictional portfolio concept. */
 window.DATA = {
   services: [
     { id:"checkup", name:"Check-up", text:"Examination, gum check and advice.", price:{GBP:45,INR:500},
@@ -13,16 +13,6 @@ window.DATA = {
       icon:"M6 14c6 18 22 18 28 0zM14 16v9M20 16v11M26 16v9" },
     { id:"emergency", name:"Emergency", text:"Pain, swelling or a broken tooth.", price:{GBP:80,INR:800},
       icon:"M15 5h10v10h10v10H25v10H15V25H5V15h10z" }
-  ],
-  dentists: [
-    { initials:"A", name:"Dentist A (demo profile)", role:"General dentistry" },
-    { initials:"B", name:"Dentist B (demo profile)", role:"Orthodontics" },
-    { initials:"C", name:"Dentist C (demo profile)", role:"Implants and cosmetic" }
-  ],
-  reviews: [
-    "Sample text: booking was quick and the visit ran on time.",
-    "Sample text: the treatment and costs were explained clearly.",
-    "Sample text: I felt at ease, even as a nervous patient."
   ],
   faqs: [
     ["How do I book?","Use the form on this page, or call or message the clinic."],
