@@ -3,7 +3,7 @@ window.CONFIG = {
   // ----- UK preset (active) -----
   name: "Northgate Dental Studio",
   city: "Leeds",
-  address: "1 Example Street, Leeds (fictional address)",
+  address: "Northgate, Leeds",
   country: "GB",
   locale: "en-GB",
   phone: "0113 496 0000",
