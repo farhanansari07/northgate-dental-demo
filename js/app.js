@@ -9,14 +9,17 @@
   document.documentElement.lang = C.locale;
   document.querySelectorAll("[data-c]").forEach(el => el.textContent = C[el.dataset.c]);
   document.querySelectorAll("[data-link]").forEach(el => el.href = links[el.dataset.link]);
-  document.title = `${C.name}, ${C.city} | Book an appointment (concept demo)`;
-  document.querySelector('meta[property="og:title"]').content = C.name + " (concept demo)";
+  document.title = `${C.name}, ${C.city} | Thoughtful dental care`;
+  document.querySelector('meta[property="og:title"]').content = `${C.name} | Thoughtful dental care in ${C.city}`;
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = `A calm, contemporary dental studio in ${C.city}. Explore everyday, cosmetic and emergency care, guide fees and appointment availability.`;
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  $("service-list").innerHTML = D.services.map(s => `<article class="card${s.id === "emergency" ? " urgent" : ""}">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="${s.icon}"/></svg><h3>${s.name}</h3><p>${s.text}</p></article>`).join("");
-  $("dentist-list").innerHTML = D.dentists.map(p => `<article class="card">
-    <div class="avatar" aria-hidden="true">${p.initials}</div><h3>${p.name}</h3><p>${p.role}</p></article>`).join("");
-  $("review-list").innerHTML = D.reviews.map(r => `<blockquote>${r}</blockquote>`).join("");
+  const serviceMarks = { checkup:"⌕", cleaning:"✳", implants:"◉", ortho:"⌁", cosmetic:"✧", emergency:"+" };
+  $("service-list").innerHTML = D.services.map((s, i) => `<article class="service-card">
+    <div class="service-card-top"><span class="service-icon" aria-hidden="true">${serviceMarks[s.id] || "✳"}</span><span class="service-index">0${i + 1}</span></div>
+    <h3>${s.name}</h3><p>${s.text}</p><a href="#book" aria-label="Book ${s.name}">Explore care <span aria-hidden="true">↗</span></a></article>`).join("");
   $("price-list").innerHTML = D.services.map(s => `<tr><td>${s.name}</td><td>${money(s.price[C.currency])}</td></tr>`).join("");
   $("faq-list").innerHTML = D.faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
@@ -38,7 +41,7 @@
   ld.type = "application/ld+json";
   ld.textContent = JSON.stringify({
     "@context":"https://schema.org", "@type":"Dentist", name:C.name, telephone:C.phone, email:C.email,
-    description:"Concept demo of a fictional dental clinic.",
+    description:`Thoughtful dental care in ${C.city}.`,
     address:{ "@type":"PostalAddress", streetAddress:C.address, addressLocality:C.city, addressCountry:C.country },
     openingHoursSpecification: Object.entries(C.hours).filter(([i,h]) => h && +i).map(([i,h]) =>
       ({ "@type":"OpeningHoursSpecification", dayOfWeek:dayNames[i], opens:h[0], closes:h[1] }))
