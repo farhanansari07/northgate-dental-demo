@@ -19,7 +19,9 @@
   const serviceMarks = { checkup:"⌕", cleaning:"✳", implants:"◉", ortho:"⌁", cosmetic:"✧", emergency:"+" };
   $("service-list").innerHTML = D.services.map((s, i) => `<article class="service-card">
     <div class="service-card-top"><span class="service-icon" aria-hidden="true">${serviceMarks[s.id] || "✳"}</span><span class="service-index">0${i + 1}</span></div>
-    <h3>${s.name}</h3><p>${s.text}</p><a href="#book" aria-label="Book ${s.name}">Explore care <span aria-hidden="true">↗</span></a></article>`).join("");
+    <h3>${s.name}</h3><p>${s.text}</p><a href="#book" data-service="${s.id}" aria-label="Book ${s.name}">Explore care <span aria-hidden="true">↗</span></a></article>`).join("");
+  document.querySelectorAll("[data-service]").forEach(a =>
+    a.addEventListener("click", () => { $("service").value = a.dataset.service; }));
   $("price-list").innerHTML = D.services.map(s => `<tr><td>${s.name}</td><td>${money(s.price[C.currency])}</td></tr>`).join("");
   $("faq-list").innerHTML = D.faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
